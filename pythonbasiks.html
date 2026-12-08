@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Basiks | Interactive Python Cheat Sheet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals & Teal (Light Mode) / Dark Grey & Teal (Dark Mode) -->
+    <!-- Application Structure Plan: The application uses a tab-based navigation structure. A persistent sidebar allows users to instantly switch between the six core sections of the cheat sheet (Basics, Control Flow, Data Structures, etc.). This design was chosen over a simple long-scroll page to improve discoverability and reduce cognitive load. Users can quickly access the exact information they need without extensive scrolling. The default view is the "Basics" section, providing a gentle introduction. This structure turns a static reference document into a dynamic and efficient learning tool. A theme toggle has been added to the sidebar for user preference. -->
+    <!-- Visualization & Content Choices: Since the source report is a text-and-code cheat sheet with no quantitative data, traditional charts are not used. Instead, the 'visualization' is achieved through structured HTML and CSS to create clear, readable, and aesthetically pleasing presentations of code and concepts. Key Info: Code snippets. Goal: Inform/Demonstrate. Method: Styled <pre> and <code> blocks. Interaction: A 'Copy Code' button is added to each block, allowing users to easily grab snippets for their own use. This direct interaction enhances the utility of the cheat sheet. A theme toggle provides user choice for visual comfort. Justification: This approach focuses on the primary user need—quickly understanding and using Python syntax, now with enhanced visual customizability. Library/Method: Vanilla JS for tab navigation, copy functionality, and theme switching with localStorage for persistence. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7f4; /* Light mode background */
+            color: #1f2937; /* Light mode text */
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        body.dark {
+            background-color: #1a202c; /* Dark mode background */
+            color: #e2e8f0; /* Dark mode text */
+        }
+        pre, code {
+            font-family: 'Fira Code', monospace;
+        }
+        .nav-link {
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-link.active {
+            background-color: #0d9488;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .nav-link:not(.active):hover {
+            background-color: #f0fdfa;
+            color: #115e59;
+        }
+        body.dark .nav-link.active {
+            background-color: #065f46; /* Darker teal for dark mode active */
+            color: #ffffff;
+        }
+        body.dark .nav-link:not(.active):hover {
+            background-color: #2d3748; /* Darker hover for dark mode */
+            color: #cbd5e0;
+        }
+        body.dark .nav-link {
+            color: #a0aec0; /* Dark mode nav link text */
+        }
+
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background-color: rgba(200, 200, 200, 0.5);
+            color: #333;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.2s ease-in-out;
+            font-size: 0.8rem;
+        }
+        pre:hover .copy-btn {
+            opacity: 1;
+        }
+        body.dark .copy-btn {
+            background-color: rgba(60, 60, 60, 0.5);
+            color: #e2e8f0;
+        }
+
+        h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.75rem;
+        }
+        body.dark h2 {
+            color: #e2e8f0;
+            border-bottom-color: #4a5568;
+        }
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #374151;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        body.dark h3 {
+            color: #cbd5e0;
+        }
+        h4 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #4b5563;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        body.dark h4 {
+            color: #a0aec0;
+        }
+        ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        p {
+            margin-bottom: 1rem;
+        }
+        pre {
+            background-color: #eef2ff; /* Light mode code background */
+            color: #1e1b4b; /* Light mode code text */
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            position: relative;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            font-size: 0.95rem;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        body.dark pre {
+            background-color: #2f3645; /* Dark mode code background */
+            color: #a0aec0; /* Dark mode code text */
+        }
+        code.inline {
+             background-color: #e0e7ff; /* Light mode inline code background */
+             color: #3730a3; /* Light mode inline code text */
+             padding: 0.1rem 0.3rem;
+             border-radius: 0.25rem;
+             font-weight: 500;
+             transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        body.dark code.inline {
+            background-color: #3b4455; /* Dark mode inline code background */
+            color: #81e6d9; /* Dark mode inline code text */
+        }
+        .intro {
+            background-color: #e0f2f2; /* Light mode intro background */
+            border-color: #99d9d9; /* Light mode intro border */
+            color: #0f766e; /* Light mode intro text */
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+        body.dark .intro {
+            background-color: #083344; /* Dark mode intro background */
+            border-color: #14b8a6; /* Dark mode intro border */
+            color: #e0f2f2; /* Dark mode intro text */
+        }
+        body.dark .intro h1 {
+            color: #2dd4bf; /* Dark mode intro heading */
+        }
+        body.dark .intro p {
+            color: #a7f3d0; /* Dark mode intro paragraph */
+        }
+        .sidebar {
+            background-color: #ffffff; /* Light mode sidebar */
+            transition: background-color 0.3s ease;
+        }
+        body.dark .sidebar {
+            background-color: #171923; /* Dark mode sidebar */
+            border-right-color: #2d3748;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="min-h-screen lg:flex">
+        <!-- Sidebar Navigation -->
+        <aside class="lg:w-64 sidebar bg-white/50 backdrop-blur-sm border-r border-gray-200/80 p-4 lg:fixed lg:h-full">
+            <h1 class="text-2xl font-bold text-teal-700 mb-2">Interactive Python</h1>
+            <p class="text-sm text-slate-500 mb-6">A clickable cheat sheet.</p>
+            <nav id="navigation" class="space-y-2">
+                <button data-tab="basics" class="nav-link w-full text-left px-4 py-2 rounded-md">1. Python Basics</button>
+                <button data-tab="control-flow" class="nav-link w-full text-left px-4 py-2 rounded-md">2. Control Flow</button>
+                <button data-tab="data-structures" class="nav-link w-full text-left px-4 py-2 rounded-md">3. Data Structures</button>
+                <button data-tab="functions" class="nav-link w-full text-left px-4 py-2 rounded-md">4. Functions</button>
+                <button data-tab="file-io" class="nav-link w-full text-left px-4 py-2 rounded-md">5. File I/O</button>
+                <button data-tab="error-handling" class="nav-link w-full text-left px-4 py-2 rounded-md">6. Error Handling</button>
+            </nav>
+            <div class="mt-8 pt-4 border-t border-gray-200/80 dark:border-gray-700/80">
+                <button id="theme-toggle" class="w-full text-left px-4 py-2 rounded-md bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 transition-colors duration-200">
+                    Toggle Dark Mode
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content" class="flex-1 lg:ml-64 p-6 md:p-10">
+            <div class="max-w-4xl mx-auto">
+                <div id="intro" class="mb-8 p-6 intro rounded-lg">
+                    <h1 class="text-3xl font-bold text-teal-800 mb-2">Welcome to the Interactive Python Cheat Sheet</h1>
+                    <p class="text-slate-700">This tool transforms the standard Python cheat sheet into an interactive experience. Instead of scrolling through a long document, you can use the navigation on the left to instantly jump to the topic you need. Each section provides core concepts, clear explanations, and copyable code snippets to accelerate your learning and coding workflow. This enhanced version includes more detailed examples and additional functionalities for a deeper dive into Python fundamentals.</p>
+                </div>
+
+                <!-- Section 1: Python Basics -->
+                <section id="basics" class="content-section">
+                    <h2>1. Python Basics: The Building Blocks</h2>
+                    <p>This section covers fundamental concepts like how to store data, perform operations, and interact with the user, forming the absolute groundwork for any Python program.</p>
+                    <h3>Variables & Data Types</h3>
+                    <p>Variables are named locations to store data. Python is dynamically typed, meaning you don't declare a variable's type explicitly.</p>
+                    <ul>
+                        <li><code class="inline">int</code>: Whole numbers (e.g., <code class="inline">10</code>, <code class="inline">-5</code>, <code class="inline">1_000_000</code>).</li>
+                        <li><code class="inline">float</code>: Decimal numbers (e.g., <code class="inline">3.14</code>, <code class="inline">-0.5</code>, <code class="inline">2.0</code>).</li>
+                        <li><code class="inline">str</code>: Text (e.g., <code class="inline">"hello"</code>, <code class="inline">'world'</code>, <code class="inline">"""multi-line"""</code>). Use f-strings for easy formatting: <code class="inline">f"Name: {name}, Age: {age}"</code>.</li>
+                        <li><code class="inline">bool</code>: <code class="inline">True</code> or <code class="inline">False</code>. Used for logical operations.</li>
+                        <li><code class="inline">NoneType</code>: Represents the absence of a value. <code class="inline">None</code> is often used as a placeholder.</li>
+                    </ul>
+                    <h4>Type Conversion (Casting)</h4>
+<pre><code class="language-python"># Convert string to integer
+num_str = "123"
+num_int = int(num_str) # num_int is 123 (int)
+
+# Convert integer to float
+price_int = 25
+price_float = float(price_int) # price_float is 25.0 (float)
+
+# Convert anything to string
+data = 123.45
+data_str = str(data) # data_str is "123.45" (str)
+
+# Convert to boolean (0, None, empty sequences are False)
+is_valid_str = bool("hello") # True
+is_valid_num = bool(0) # False
+is_valid_none = bool(None) # False</code></pre>
+                    
+                    <h3>Operators</h3>
+                    <p>Used to perform operations on variables and values.</p>
+                    <ul>
+                        <li><strong>Arithmetic:</strong> <code class="inline">+</code> (addition), <code class="inline">-</code> (subtraction), <code class="inline">*</code> (multiplication), <code class="inline">/</code> (true division), <code class="inline">//</code> (floor division), <code class="inline">%</code> (modulo - remainder), <code class="inline">**</code> (exponent).</li>
+                        <li><strong>Assignment:</strong> <code class="inline">=</code> (assign), <code class="inline">+=</code> (add and assign), <code class="inline">-=</code>, <code class="inline">*=</code>, <code class="inline">/=</code>, etc.</li>
+                        <li><strong>Comparison:</strong> <code class="inline">==</code> (equal), <code class="inline">!=</code> (not equal), <code class="inline"><</code> (less than), <code class="inline">></code> (greater than), <code class="inline"><=</code> (less than or equal), <code class="inline">>=</code> (greater than or equal).</li>
+                        <li><strong>Logical:</strong> <code class="inline">and</code>, <code class="inline">or</code>, <code class="inline">not</code>. Used to combine conditional statements.</li>
+                        <li><strong>Identity:</strong> <code class="inline">is</code>, <code class="inline">is not</code>. Check if two variables refer to the *same object* in memory.</li>
+                        <li><strong>Membership:</strong> <code class="inline">in</code>, <code class="inline">not in</code>. Check if a value is present in a sequence (e.g., list, string, tuple, set).</li>
+                    </ul>
+<pre><code class="language-python"># Identity Operator Example
+a = [1, 2, 3]
+b = a
+c = [1, 2, 3]
+print(a is b)  # True (a and b point to the same list object)
+print(a is c)  # False (a and c are distinct list objects, even if content is same)
+
+# Membership Operator Example
+sentence = "Hello Python"
+print("Python" in sentence)  # True
+print("Java" not in sentence) # True
+
+my_numbers = [1, 5, 10]
+print(5 in my_numbers) # True</code></pre>
+
+                    <h3>Basic Input and Output</h3>
+                    <p>Python provides simple functions to display information to the console and receive input from the user.</p>
+<pre><code class="language-python"># Displays output to the console
+print("Hello, World!")
+name = "Alice"
+age = 30
+print(f"My name is {name} and I am {age} years old.")
+
+# Gets user input (always returns a string)
+user_name = input("Please enter your name: ")
+user_age_str = input("Please enter your age: ")
+user_age = int(user_age_str) # Convert string input to integer
+print(f"Hello, {user_name}! You are {user_age} years old.")</code></pre>
+
+                    <h3>Comments</h3>
+                    <p>Comments are ignored by the Python interpreter but are crucial for explaining code and making it readable for humans.</p>
+<pre><code class="language-python"># This is a single-line comment, starting with a hash symbol.
+
+"""
+This is a multi-line comment.
+It's also called a docstring if placed
+right after a function, class, or module definition.
+Docstrings are typically used for documentation.
+"""
+x = 10 # This comment explains what x represents</code></pre>
+                </section>
+
+                <!-- Section 2: Control Flow -->
+                <section id="control-flow" class="content-section">
+                    <h2>2. Control Flow: Making Decisions and Repeating Actions</h2>
+                    <p>Control flow statements determine the order in which code is executed. They enable programs to make decisions and repeat tasks.</p>
+                    <h3>Conditional Statements (`if`, `elif`, `else`)</h3>
+                    <p>These statements execute different blocks of code based on whether a condition is true or false. Indentation is critical in Python to define code blocks.</p>
+<pre><code class="language-python">score = 85
+
+if score >= 90:
+    print("Grade: A - Excellent!")
+elif score >= 80:
+    print("Grade: B - Very Good!")
+elif score >= 70:
+    print("Grade: C - Good.")
+else:
+    print("Grade: D or F - Needs improvement.")
+
+# Nested if-else example
+temperature = 25
+is_raining = True
+
+if temperature > 20:
+    if is_raining:
+        print("It's warm and raining, maybe a light jacket.")
+    else:
+        print("It's warm and sunny, perfect day!")
+else:
+    print("It's a bit chilly.")</code></pre>
+                    <h3>Loops</h3>
+                    <p>Loops are used to execute a block of code repeatedly. Python supports `for` and `while` loops.</p>
+                    <h4>`for` loop: Iterating over sequences.</h4>
+<pre><code class="language-python"># Looping through a list
+fruits = ["apple", "banana", "cherry"]
+print("Iterating through fruits:")
+for fruit in fruits:
+    print(fruit)
+
+# Looping a specific number of times using range()
+# range(start, stop, step) - stop is exclusive
+print("\nNumbers from 0 to 4:")
+for i in range(5): # 0, 1, 2, 3, 4
+    print(i)
+
+print("\nNumbers from 2 to 8 (step 2):")
+for j in range(2, 9, 2): # 2, 4, 6, 8
+    print(j)
+
+# Looping with index using enumerate()
+colors = ["red", "green", "blue"]
+print("\nColors with index:")
+for index, color in enumerate(colors):
+    print(f"Index {index}: {color}")</code></pre>
+
+                    <h4>`while` loop: Repeating as long as a condition is true.</h4>
+<pre><code class="language-python">count = 0
+print("Counting up to 3:")
+while count < 3:
+    print(f"Count is {count}")
+    count += 1 # Increment count to eventually stop the loop
+
+# Example with user input validation
+password = ""
+while password != "secret":
+    password = input("Enter the password: ")
+print("Access granted!")</code></pre>
+                    
+                    <h4>Loop Control Statements</h4>
+                    <ul>
+                        <li><code class="inline">break</code>: Immediately terminates the loop.</li>
+                        <li><code class="inline">continue</code>: Skips the rest of the code in the current iteration and moves to the next one.</li>
+                        <li><code class="inline">else</code> with Loops: An optional <code class="inline">else</code> block for loops executes only if the loop completes *without* encountering a <code class="inline">break</code> statement.</li>
+                    </ul>
+<pre><code class="language-python">print("Break example:")
+for num in range(10):
+    if num == 5:
+        break  # Stops the loop entirely when num is 5
+    print(num) # Output: 0, 1, 2, 3, 4
+
+print("\nContinue example:")
+for num in range(5):
+    if num == 2:
+        continue  # Skips print(2) and moves to next iteration
+    print(num) # Output: 0, 1, 3, 4
+
+print("\nElse with for loop:")
+for i in range(3):
+    print(f"Looping {i}")
+else:
+    print("Loop finished normally (no break).")
+
+print("\nElse with while loop:")
+count = 0
+while count < 2:
+    print(f"While looping {count}")
+    count += 1
+else:
+    print("While loop finished normally (no break).")</code></pre>
+                </section>
+
+                <!-- Section 3: Data Structures -->
+                <section id="data-structures" class="content-section">
+                    <h2>3. Data Structures: Organizing Information</h2>
+                    <p>Data structures are fundamental ways to store and organize data in a computer so that it can be used efficiently. Python's built-in data structures are highly versatile.</p>
+                    <h3>Lists (`list`): Ordered, mutable collection.</h3>
+                    <p>Lists are dynamic arrays, meaning their size can change. They can contain elements of different data types.</p>
+<pre><code class="language-python"># Creating lists
+empty_list = []
+numbers = [1, 2, 3, 4, 5]
+mixed_list = [1, "hello", 3.14, True]
+nested_list = [[1, 2], [3, 4]]
+
+# Accessing elements
+print(numbers[0]) # -> 1 (first element)
+print(numbers[-1]) # -> 5 (last element)
+print(numbers[1:4]) # -> [2, 3, 4] (slicing)
+
+# Modifying lists
+numbers.append(6) # Add to end: [1, 2, 3, 4, 5, 6]
+numbers.insert(1, 99) # Insert at index 1: [1, 99, 2, 3, 4, 5, 6]
+numbers.remove(99) # Remove first occurrence of value 99
+popped_item = numbers.pop() # Remove and return last item (6)
+# You can also pop by index: popped_item_idx = numbers.pop(0)
+
+# Other useful methods
+more_numbers = [7, 8]
+numbers.extend(more_numbers) # Add elements from another iterable: [1, 2, 3, 4, 5, 7, 8]
+numbers.sort() # Sorts in-place: [1, 2, 3, 4, 5, 7, 8]
+numbers.reverse() # Reverses in-place
+print(len(numbers)) # Length of list
+print(numbers.count(2)) # Count occurrences of 2
+print(numbers.index(3)) # Get index of first occurrence of 3
+
+print(numbers)</code></pre>
+
+                    <h3>Tuples (`tuple`): Ordered, immutable collection.</h3>
+                    <p>Tuples are similar to lists but cannot be changed after creation. They are often used for fixed collections of items or as return values from functions.</p>
+<pre><code class="language-python"># Creating tuples
+empty_tuple = ()
+single_item_tuple = (1,) # Comma is essential for single-item tuples
+my_tuple = (1, "two", 3.14)
+color_rgb = (255, 0, 0)
+
+# Accessing elements (similar to lists)
+print(my_tuple[1]) # -> "two"
+print(my_tuple[0:2]) # -> (1, "two")
+
+# Attempting to modify will raise a TypeError
+# my_tuple[0] = 5 # This line would cause an error!
+
+# Tuple unpacking
+x, y, z = color_rgb
+print(f"R: {x}, G: {y}, B: {z}")
+
+print(my_tuple)</code></pre>
+
+                    <h3>Dictionaries (`dict`): Unordered, mutable collection of key-value pairs.</h3>
+                    <p>Dictionaries store data in key-value pairs, allowing for fast lookups based on keys. Keys must be unique and immutable (like strings, numbers, tuples).</p>
+<pre><code class="language-python"># Creating dictionaries
+empty_dict = {}
+person = {"name": "Alice", "age": 30, "city": "New York"}
+
+# Accessing elements
+print(person["name"]) # -> "Alice"
+# Using .get() method for safe access (returns None if key not found, or a default value)
+print(person.get("country", "Unknown")) # -> "Unknown"
+
+# Adding and updating elements
+person["age"] = 31 # Update existing key
+person["occupation"] = "Engineer" # Add new key-value pair
+print(person)
+
+# Removing elements
+removed_age = person.pop("age") # Removes 'age' and returns its value
+print(f"Removed age: {removed_age}")
+del person["city"] # Deletes 'city' key-value pair
+
+# Other useful methods
+print(person.keys()) # -> dict_keys(['name', 'occupation'])
+print(person.values()) # -> dict_values(['Alice', 'Engineer'])
+print(person.items()) # -> dict_items([('name', 'Alice'), ('occupation', 'Engineer')])
+
+# Merging dictionaries
+defaults = {"occupation": "Unknown", "status": "Active"}
+person.update(defaults) # Adds/updates items from 'defaults' into 'person'
+print(person)</code></pre>
+                    
+                    <h3>Sets (`set`): Unordered collection of unique elements.</h3>
+                    <p>Sets are useful for checking membership, removing duplicates from a sequence, and performing mathematical set operations like union and intersection.</p>
+<pre><code class="language-python"># Creating sets
+empty_set = set() # Use set() for empty set, {} creates an empty dict
+numbers_set = {1, 2, 3, 3, 4, 1} # Duplicates are automatically removed
+print(numbers_set) # -> {1, 2, 3, 4}
+
+# Adding and removing elements
+numbers_set.add(5)
+numbers_set.remove(1) # Raises KeyError if element not found
+numbers_set.discard(10) # Does nothing if element not found
+print(numbers_set)
+
+# Set Operations
+set_a = {1, 2, 3, 4}
+set_b = {3, 4, 5, 6}
+
+print(set_a.union(set_b)) # Elements in A or B or both: {1, 2, 3, 4, 5, 6}
+print(set_a.intersection(set_b)) # Elements in both A and B: {3, 4}
+print(set_a.difference(set_b)) # Elements in A but not in B: {1, 2}
+print(set_b.difference(set_a)) # Elements in B but not in A: {5, 6}
+print(set_a.symmetric_difference(set_b)) # Elements in A or B but not both: {1, 2, 5, 6}
+
+print(1 in numbers_set) # Membership test -> True</code></pre>
+                </section>
+                
+                <!-- Section 4: Functions -->
+                <section id="functions" class="content-section">
+                    <h2>4. Functions: Reusable Code Blocks</h2>
+                    <p>Functions are blocks of organized, reusable code that perform a single, related action. They help break programs into smaller, modular chunks, improving readability and maintainability.</p>
+                    <h3>Defining and Calling Functions</h3>
+<pre><code class="language-python">def greet(name, greeting="Hello"):
+    """
+    This function greets a person by name with a customizable greeting.
+    
+    Args:
+        name (str): The name of the person to greet.
+        greeting (str, optional): The greeting to use. Defaults to "Hello".
+        
+    Returns:
+        str: The complete greeting message.
+    """
+    return f"{greeting}, {name}!"
+
+# Calling the function with positional arguments
+message1 = greet("Alice")
+print(message1) # -> Hello, Alice!
+
+# Calling with keyword arguments
+message2 = greet(name="Bob", greeting="Hi")
+print(message2) # -> Hi, Bob!
+
+# Functions can return multiple values as a tuple
+def get_user_info():
+    name = "Charlie"
+    age = 25
+    return name, age
+
+user_name, user_age = get_user_info()
+print(f"User: {user_name}, Age: {user_age}")</code></pre>
+                    
+                    <h3>Arguments</h3>
+                    <p>Arguments are values passed to functions. Python supports various ways to define and pass arguments.</p>
+                    <ul>
+                        <li><strong>Positional Arguments:</strong> Must be passed in the order they are defined.</li>
+                        <li><strong>Keyword Arguments:</strong> Passed by name, allowing flexibility in order.</li>
+                        <li><strong>Default Parameter Values:</strong> Parameters can have default values, making them optional.</li>
+                        <li><strong>Arbitrary Positional Arguments (`*args`):</strong> Allows a function to accept any number of positional arguments. They are packed into a tuple.</li>
+                        <li><strong>Arbitrary Keyword Arguments (`**kwargs`):</strong> Allows a function to accept any number of keyword arguments. They are packed into a dictionary.</li>
+                    </ul>
+<pre><code class="language-python">def complex_function(required_arg, default_arg="default", *args, **kwargs):
+    print(f"Required Arg: {required_arg}")
+    print(f"Default Arg: {default_arg}")
+    print(f"Arbitrary Positional Args (*args): {args}") # A tuple
+    print(f"Arbitrary Keyword Args (**kwargs): {kwargs}") # A dictionary
+
+# Example calls
+complex_function(10)
+# Output:
+# Required Arg: 10
+# Default Arg: default
+# Arbitrary Positional Args (*args): ()
+# Arbitrary Keyword Args (**kwargs): {}
+
+complex_function(20, "custom_default", 1, 2, 3, key1="value1", key2="value2")
+# Output:
+# Required Arg: 20
+# Default Arg: custom_default
+# Arbitrary Positional Args (*args): (1, 2, 3)
+# Arbitrary Keyword Args (**kwargs): {'key1': 'value1', 'key2': 'value2'}</code></pre>
+
+                    <h3>Scope: Local vs. Global Variables</h3>
+                    <p>Scope refers to the region of the code where a variable is accessible.</p>
+                    <ul>
+                        <li><strong>Local Scope:</strong> Variables defined inside a function are local to that function.</li>
+                        <li><strong>Global Scope:</strong> Variables defined outside any function are global and can be accessed from anywhere.</li>
+                        <li>The <code class="inline">global</code> keyword can be used to modify a global variable from within a function, but it is generally discouraged for good practice.</li>
+                    </ul>
+<pre><code class="language-python">global_var = "I am global"
+
+def my_function():
+    local_var = "I am local"
+    print(global_var) # Can access global_var
+    print(local_var)  # Can access local_var
+
+def modify_global():
+    global global_var # Declare intent to modify global_var
+    global_var = "I am modified global"
+
+my_function()
+print(global_var) # -> I am global
+
+modify_global()
+print(global_var) # -> I am modified global</code></pre>
+
+                    <h3>Lambda Functions (Anonymous Functions)</h3>
+                    <p>Small, single-expression functions that don't require a <code class="inline">def</code> keyword. Often used for short, throwaway functions that are passed as arguments to higher-order functions.</p>
+<pre><code class="language-python"># A lambda function that adds two numbers
+add_two_numbers = lambda a, b: a + b
+print(add_two_numbers(5, 3)) # -> 8
+
+# Using lambda with sorted()
+students = [('Alice', 20), ('Bob', 18), ('Charlie', 22)]
+# Sort by age (second element of tuple)
+sorted_students = sorted(students, key=lambda student: student[1])
+print(sorted_students) # -> [('Bob', 18), ('Alice', 20), ('Charlie', 22)]</code></pre>
+                </section>
+
+                <!-- Section 5: File I/O -->
+                <section id="file-io" class="content-section">
+                    <h2>5. File Input/Output (I/O)</h2>
+                    <p>File I/O allows your Python programs to read from and write to files on your computer's file system, enabling data persistence.</p>
+                    <h3>Opening Files</h3>
+                    <p>The <code class="inline">open()</code> function is used to open files. The mode argument specifies how the file will be used.</p>
+                    <ul>
+                        <li><code class="inline">"r"</code> (read): Default mode. Opens for reading. Raises <code class="inline">FileNotFoundError</code> if the file doesn't exist.</li>
+                        <li><code class="inline">"w"</code> (write): Opens for writing. Creates a new file if it doesn't exist, or **overwrites** the file if it does.</li>
+                        <li><code class="inline">"a"</code> (append): Opens for writing. Creates a new file if it doesn't exist, or appends content to the end of an existing file.</li>
+                        <li><code class="inline">"x"</code> (exclusive creation): Creates a new file but fails if the file already exists.</li>
+                        <li><code class="inline">"b"</code> (binary mode): Appended to other modes (e.g., <code class="inline">"rb"</code>, <code class="inline">"wb"</code>) for non-text files like images or executables.</li>
+                        <li><code class="inline">"t"</code> (text mode): Default. For text files.</li>
+                        <li><code class="inline">"+"</code> (update mode): Opens a file for both reading and writing (e.g., <code class="inline">"r+"</code>, <code class="inline">"w+"</code>, <code class="inline">"a+"</code>).</li>
+                    </ul>
+                    <h3>The `with` Statement (Recommended)</h3>
+                    <p>Using <code class="inline">with open(...) as file:</code> is the preferred way to handle files. It acts as a context manager, automatically closing the file even if errors occur.</p>
+                    <h4>Writing to a Text File</h4>
+<pre><code class="language-python"># Example: Writing content to a file (overwrites if exists)
+with open("my_notes.txt", "w") as file:
+    file.write("First line of text.\n")
+    file.write("Second line here.\n")
+    print("Content written to my_notes.txt")
+
+# Example: Appending content to a file
+with open("my_notes.txt", "a") as file:
+    file.write("This line is appended.\n")
+    print("Content appended to my_notes.txt")
+
+# Example: Writing multiple lines from a list
+lines_to_write = ["Item A\n", "Item B\n", "Item C\n"]
+with open("list_items.txt", "w") as file:
+    file.writelines(lines_to_write)
+    print("List items written to list_items.txt")</code></pre>
+
+                    <h4>Reading from a Text File</h4>
+<pre><code class="language-python"># Example: Reading the entire file content
+with open("my_notes.txt", "r") as file:
+    content = file.read()
+    print("\nContent of my_notes.txt (read all):\n", content)
+
+# Example: Reading one line at a time
+with open("my_notes.txt", "r") as file:
+    first_line = file.readline()
+    print("\nFirst line of my_notes.txt:\n", first_line.strip()) # .strip() removes newline char
+
+# Example: Reading all lines into a list
+with open("my_notes.txt", "r") as file:
+    all_lines = file.readlines()
+    print("\nAll lines of my_notes.txt (as list):\n", all_lines)
+    for line in all_lines:
+        print(line.strip())
+
+# Example: Iterating over file object (memory efficient for large files)
+print("\nIterating line by line:")
+with open("my_notes.txt", "r") as file:
+    for line_num, line in enumerate(file, 1):
+        print(f"Line {line_num}: {line.strip()}")</code></pre>
+                </section>
+                
+                <!-- Section 6: Error Handling -->
+                <section id="error-handling" class="content-section">
+                    <h2>6. Error Handling: Graceful Failures</h2>
+                    <p>Error handling allows your programs to anticipate and manage unexpected situations (exceptions) without crashing. It makes your applications more robust and user-friendly.</p>
+                    <h3>Types of Errors</h3>
+                    <ul>
+                        <li><strong>Syntax Errors:</strong> Occur when the parser detects an incorrect statement (e.g., misspelled keyword, missing colon). These prevent the program from running.</li>
+                        <li><strong>Exceptions (Runtime Errors):</strong> Occur during the execution of a program (e.g., division by zero, accessing a non-existent file, type mismatch).</li>
+                    </ul>
+                    <h3>`try`, `except`, `else`, `finally` Blocks</h3>
+                    <p>This structure is used to catch and handle exceptions.</p>
+<pre><code class="language-python">print("--- Division Example ---")
+try:
+    # Code that might raise an exception
+    numerator = 10
+    denominator_str = input("Enter a number to divide by (0 to cause error): ")
+    denominator = int(denominator_str)
+    result = numerator / denominator
+except ZeroDivisionError:
+    # This block runs if the user enters 0
+    print("Error: You cannot divide by zero!")
+except ValueError:
+    # This block runs if a ValueError occurs (e.g., int() conversion fails)
+    print("Error: Invalid input. Please enter a numerical value.")
+except Exception as e: # Catch any other unexpected exception
+    print(f"An unexpected error occurred: {e}")
+else:
+    # This block runs ONLY if NO exception was raised in the 'try' block
+    print(f"Division successful! Result: {result}")
+finally:
+    # This block ALWAYS runs, regardless of whether an exception occurred or not
+    print("--- End of division attempt ---")
+
+print("\n--- File Handling Example ---")
+try:
+    file_name = "non_existent_file.txt"
+    with open(file_name, "r") as f:
+        content = f.read()
+        print(content)
+except FileNotFoundError:
+    print(f"Error: The file '{file_name}' was not found.")
+except IOError as e: # Broader I/O error
+    print(f"An I/O error occurred: {e}")
+else:
+    print("File read successfully.")
+finally:
+    print("File operation attempted.")</code></pre>
+
+                    <h3>Raising Custom Exceptions</h3>
+                    <p>You can define and raise your own custom exceptions to indicate specific error conditions in your application logic.</p>
+<pre><code class="language-python">class InvalidWithdrawalError(Exception):
+    """Custom exception for invalid withdrawal amounts."""
+    pass
+
+def withdraw_money(balance, amount):
+    if not isinstance(amount, (int, float)):
+        raise TypeError("Withdrawal amount must be a number.")
+    if amount <= 0:
+        raise InvalidWithdrawalError("Withdrawal amount must be positive.")
+    if amount > balance:
+        raise InvalidWithdrawalError("Insufficient funds for this withdrawal.")
+    
+    return balance - amount
+
+# Test cases
+print("--- Custom Exception Example ---")
+current_balance = 1000
+
+try:
+    new_balance = withdraw_money(current_balance, 500)
+    print(f"Withdrawal successful. New balance: {new_balance}") # -> 500
+except (InvalidWithdrawalError, TypeError) as e:
+    print(f"Withdrawal failed: {e}")
+
+try:
+    new_balance = withdraw_money(current_balance, 1200)
+    print(f"Withdrawal successful. New balance: {new_balance}")
+except (InvalidWithdrawalError, TypeError) as e:
+    print(f"Withdrawal failed: {e}") # -> Withdrawal failed: Insufficient funds...
+
+try:
+    new_balance = withdraw_money(current_balance, "abc")
+    print(f"Withdrawal successful. New balance: {new_balance}")
+except (InvalidWithdrawalError, TypeError) as e:
+    print(f"Withdrawal failed: {e}") # -> Withdrawal failed: Withdrawal amount must be a number.</code></pre>
+                </section>
+            </div>
+        </main>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const navLinks = document.querySelectorAll('.nav-link');
+    const contentSections = document.querySelectorAll('.content-section');
+    const navigation = document.getElementById('navigation');
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    function switchTab(tabId) {
+        contentSections.forEach(section => {
+            if (section.id === tabId) {
+                section.classList.add('active');
+            } else {
+                section.classList.remove('active');
+            }
+        });
+
+        navLinks.forEach(link => {
+            if (link.dataset.tab === tabId) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    }
+
+    function applyTheme(theme) {
+        if (theme === 'dark') {
+            body.classList.add('dark');
+            themeToggleBtn.innerText = 'Toggle Light Mode';
+        } else {
+            body.classList.remove('dark');
+            themeToggleBtn.innerText = 'Toggle Dark Mode';
+        }
+    }
+
+    // Load theme preference from localStorage
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+        applyTheme(savedTheme);
+    } else {
+        // Default to light theme if no preference is saved
+        applyTheme('light');
+    }
+
+    navigation.addEventListener('click', (event) => {
+        if (event.target.matches('.nav-link')) {
+            const tabId = event.target.dataset.tab;
+            switchTab(tabId);
+        }
+    });
+
+    themeToggleBtn.addEventListener('click', () => {
+        if (body.classList.contains('dark')) {
+            applyTheme('light');
+            localStorage.setItem('theme', 'light');
+        } else {
+            applyTheme('dark');
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+
+    const allPreTags = document.querySelectorAll('pre');
+    allPreTags.forEach(pre => {
+        const code = pre.querySelector('code');
+        if (code) {
+            const copyButton = document.createElement('button');
+            copyButton.innerText = 'Copy';
+            copyButton.classList.add('copy-btn');
+            pre.appendChild(copyButton);
+
+            copyButton.addEventListener('click', () => {
+                const codeToCopy = code.innerText;
+                
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(codeToCopy).then(() => {
+                        copyButton.innerText = 'Copied!';
+                        setTimeout(() => {
+                            copyButton.innerText = 'Copy';
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy text with Clipboard API: ', err);
+                        fallbackCopyTextToClipboard(codeToCopy, copyButton);
+                    });
+                } else {
+                    fallbackCopyTextToClipboard(codeToCopy, copyButton);
+                }
+            });
+        }
+    });
+    
+    function fallbackCopyTextToClipboard(text, button) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        
+        textArea.style.position = "fixed";
+        textArea.style.top = "0";
+        textArea.style.left = "0";
+        textArea.style.width = "1px";
+        textArea.style.height = "1px";
+        textArea.style.padding = "0";
+        textArea.style.border = "none";
+        textArea.style.outline = "none";
+        textArea.style.boxShadow = "none";
+        textArea.style.background = "transparent";
+
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        try {
+            const successful = document.execCommand('copy');
+            if(successful) {
+                button.innerText = 'Copied!';
+                setTimeout(() => { button.innerText = 'Copy'; }, 2000);
+            } else {
+                button.innerText = 'Failed';
+                setTimeout(() => { button.innerText = 'Copy'; }, 2000);
+            }
+        } catch (err) {
+            console.error('Fallback: Oops, unable to copy', err);
+            button.innerText = 'Error';
+            setTimeout(() => { button.innerText = 'Copy'; }, 2000);
+        } finally {
+            document.body.removeChild(textArea);
+        }
+    }
+
+    switchTab('basics');
+});
+</script>
+
+</body>
+</html>
