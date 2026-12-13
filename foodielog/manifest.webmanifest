@@ -1,0 +1,11 @@
+{
+  "name": "FoodieLog — Personal Food Journal",
+  "short_name": "FoodieLog",
+  "description": "A private food journal saved on your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#f7f5f0",
+  "icons": [{"src":"foodielog-logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

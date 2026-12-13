@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FoodieLog logo">
+  <rect width="64" height="64" rx="16" fill="#344b38"/>
+  <circle cx="35" cy="33" r="17" fill="none" stroke="#f7f5f0" stroke-width="3"/>
+  <circle cx="35" cy="33" r="10" fill="none" stroke="#f7f5f0" stroke-width="1.6" opacity=".65"/>
+  <path d="M13 15v13m-4-13v7m8-7v7m-4 6v23" fill="none" stroke="#f7f5f0" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M35 26c4 2 6 5 6 8-4 0-7-2-8-6m8 6c0 4-2 7-6 9" fill="none" stroke="#d98554" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="35" cy="33" r="1.5" fill="#d98554"/>
+</svg>
