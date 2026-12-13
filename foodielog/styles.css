@@ -320,3 +320,5 @@ body[data-theme="dark"] .post-page .dishes{background:#303831}
 .community-details h2{font:600 24px var(--serif);margin:0 0 16px;color:var(--ink)}
 .detail-item{display:grid;grid-template-columns:minmax(130px,.7fr) 1.3fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
 @media(max-width:560px){.community-details h2{font-size:22px}.detail-item{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;padding:11px 0}}
+
+.post-page-header{justify-content:space-between}.post-back-button{border:0;background:transparent;color:var(--muted);font-size:12px;padding:6px 8px}.post-back-button:hover{color:var(--ink)}
