@@ -344,3 +344,5 @@ body[data-theme="dark"] .draft-restore-btn,body[data-theme="dark"] .camera-captu
 
 /* Keep native file controls hidden; the drop box is the gallery picker. */
 #photoInput,#cameraInput{display:none!important}
+
+.photo-reorder-controls{display:flex;justify-content:center;gap:6px}.photo-reorder-controls button{width:28px;height:24px;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--muted);font-size:13px;line-height:1}.photo-reorder-controls button:hover:not(:disabled){background:#edf1e9;color:var(--green)}.photo-reorder-controls button:disabled{opacity:.35;cursor:default}body[data-theme="dark"] .photo-reorder-controls button:hover:not(:disabled){background:#303b31;color:#d0ddca}
