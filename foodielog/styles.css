@@ -341,3 +341,6 @@ body[data-theme="dark"] .draft-restore-btn,body[data-theme="dark"] .camera-captu
 
 .install-app-btn{border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--green);font-size:10px;padding:7px 10px}.install-app-btn[hidden]{display:none}
 @media(max-width:620px){.install-app-btn{padding:7px 8px;font-size:9px}.top-actions{gap:9px}}
+
+/* Keep native file controls hidden; the drop box is the gallery picker. */
+#photoInput,#cameraInput{display:none!important}
