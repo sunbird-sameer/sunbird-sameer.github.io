@@ -1,5 +1,5 @@
 {
-  "name": "FoodieLog — Personal Food Journal",
+  "name": "FoodieLog \u2014 Personal Food Journal",
   "short_name": "FoodieLog",
   "description": "A private food journal saved on your device.",
   "start_url": "./",
@@ -7,5 +7,25 @@
   "display": "standalone",
   "background_color": "#f7f5f0",
   "theme_color": "#f7f5f0",
-  "icons": [{"src":"foodielog-logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "icons": [
+    {
+      "src": "foodielog-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "foodielog-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "foodielog-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "orientation": "portrait"
 }

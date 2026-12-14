@@ -322,3 +322,22 @@ body[data-theme="dark"] .post-page .dishes{background:#303831}
 @media(max-width:560px){.community-details h2{font-size:22px}.detail-item{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;padding:11px 0}}
 
 .post-page-header{justify-content:space-between}.post-back-button{border:0;background:transparent;color:var(--muted);font-size:12px;padding:6px 8px}.post-back-button:hover{color:var(--ink)}
+
+.draft-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;margin:12px 0;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:11px}
+.draft-notice[hidden]{display:none}
+.draft-notice>div{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.draft-restore-btn,.draft-dismiss-btn,.camera-capture-btn{border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--green);padding:8px 11px;font-size:10px;font-weight:600}
+.draft-dismiss-btn{font-size:18px;line-height:1;padding:4px 8px;color:var(--muted)}
+.photo-capture-row{display:flex;align-items:center;gap:9px;margin-top:8px;color:var(--muted);font-size:9px}
+.photo-capture-row .camera-capture-btn{background:#edf1e9}
+.photo-preview{align-items:flex-start}
+.photo-item{width:120px;display:flex;flex-direction:column;gap:5px}
+.photo-item .photo-thumb{width:100%;height:84px}
+.photo-caption-input{width:100%;border:1px solid var(--line);border-radius:3px;padding:6px 7px;background:var(--card);color:var(--ink);font-size:10px}
+.photo-caption-input::placeholder{color:var(--muted)}
+.photo-slide figcaption{padding:7px 10px;color:var(--muted);text-align:center;font-size:12px}
+body[data-theme="dark"] .draft-restore-btn,body[data-theme="dark"] .camera-capture-btn{background:#303b31;color:#d0ddca}
+@media(max-width:560px){.draft-notice{align-items:flex-start;font-size:10px}.draft-notice>div{gap:5px}.photo-item{width:calc(33.333% - 7px)}.photo-caption-input{font-size:10px;padding:6px 5px}}
+
+.install-app-btn{border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--green);font-size:10px;padding:7px 10px}.install-app-btn[hidden]{display:none}
+@media(max-width:620px){.install-app-btn{padding:7px 8px;font-size:9px}.top-actions{gap:9px}}
