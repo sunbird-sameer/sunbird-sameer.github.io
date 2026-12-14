@@ -1,4 +1,4 @@
-const CACHE_NAME = 'foodielog-shell-v16';
+const CACHE_NAME = 'bhojana-log-shell-v18';
 const APP_FILES = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './foodielog-logo.svg', './foodielog-icon-192.png', './foodielog-icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));

@@ -6,9 +6,9 @@
   <meta name="theme-color" id="themeColorMeta" content="#f7f5f0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="FoodieLog" />
+  <meta name="apple-mobile-web-app-title" content="Bhojana Log" />
   <link rel="apple-touch-icon" href="foodielog-icon-192.png" />
-  <title>FoodieLog — your local food journal</title>
+  <title>Bhojana Log — your local food journal</title>
   <link rel="icon" type="image/svg+xml" href="foodielog-logo.svg">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css" />
@@ -16,7 +16,7 @@
 <body>
   <div class="app-shell" data-view="home">
     <header class="topbar">
-      <a class="brand" id="brandHomeLink" href="#" aria-label="FoodieLog home"><img class="brand-logo" src="foodielog-logo.svg" alt="" /><span id="blogNameLabel">FoodieLog</span></a>
+      <a class="brand" id="brandHomeLink" href="#" aria-label="Bhojana Log home"><img class="brand-logo" src="foodielog-logo.svg" alt="" /><span id="blogNameLabel">Bhojana Log</span></a>
       <div class="top-actions"><button class="install-app-btn" id="installPwaBtn" type="button" hidden>Install app</button><span class="local-status"><i></i> Saved on this device</span><button class="icon-btn" id="settingsBtn" aria-label="Blog settings, import, and export" title="Settings">⚙</button></div>
     </header>
 
@@ -40,7 +40,7 @@
       <header class="bar post-page-header"><button type="button" class="post-back-button" id="backToJournalButton" aria-label="Back to food journal" title="Back to food journal">Back to journal</button><button type="button" class="theme-icon-button" id="postThemeButton" aria-label="Switch to dark mode" title="Switch theme">◐</button></header>
       <article id="postContent" class="review"></article>
       <div class="post-actions"><button type="button" class="post-edit-button" id="editPostButton">✎ Edit</button><button type="button" class="primary-btn post-export-button" id="exportPostButton">Export HTML ↗</button></div>
-      <p class="foot" id="postFoot">A food memory from FoodieLog.</p>
+      <p class="foot" id="postFoot">A food memory from Bhojana Log.</p>
     </main>
     <footer><span>Made for good food worth remembering.</span><span class="footer-right"><i></i> Private by nature · Stored on this device</span></footer>
   </div>
@@ -75,7 +75,7 @@
     <label class="favorite-toggle"><input id="favorite" type="checkbox"><span class="fake-check">♥</span><span>Save this place as a favorite</span></label>
   </div><div class="modal-foot"><button type="button" class="delete-review-btn" id="deleteReviewBtn" hidden>Delete review</button><div class="modal-actions"><button type="button" class="cancel-btn" data-close>Cancel</button><button class="primary-btn" type="submit" id="saveBtn">Save to my journal <span>↗</span></button></div></div></form></section></div>
 
-  <div class="modal-backdrop settings-backdrop" id="settingsModal" hidden><section class="modal settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal-head"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="settingsTitle">Blog settings<span class="heading-period">.</span></h2></div><button class="close-btn" data-settings-close aria-label="Close settings">×</button></div><form id="settingsForm"><div class="form-scroll settings-fields"><label class="field-label">Blog name<input id="blogNameInput" type="text" maxlength="60" placeholder="e.g. FoodieLog" /><span class="field-help">This name appears in your journal and in exported reviews.</span></label><label class="field-label">Appearance<select id="themeSelect"><option value="light">Light theme</option><option value="dark">Dark theme</option></select><span class="field-help">Changes the journal and review editor theme on this device.</span></label><section class="settings-backup"><h3>Journal backup</h3><p>Export a JSON backup, download all food notes as HTML in one ZIP, or merge another FoodieLog backup. Matching reviews are combined; other reviews are added.</p><div class="settings-backup-actions"><button type="button" class="backup-btn" id="exportBtn">Export journal</button><button type="button" class="backup-btn" id="bulkHTMLExportBtn">Export HTMLs as ZIP</button><button type="button" class="backup-btn" id="importBtn">Merge / import</button><button type="button" class="backup-btn" id="importHTMLFolderBtn">Import HTML folder</button></div><p class="field-help">Choose a folder containing exported FoodieLog HTML notes.</p></section></div><div class="modal-foot"><button type="button" class="cancel-btn" data-settings-close>Cancel</button><button class="primary-btn" type="submit">Save settings</button></div></form></section></div>
+  <div class="modal-backdrop settings-backdrop" id="settingsModal" hidden><section class="modal settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal-head"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="settingsTitle">Blog settings<span class="heading-period">.</span></h2></div><button class="close-btn" data-settings-close aria-label="Close settings">×</button></div><form id="settingsForm"><div class="form-scroll settings-fields"><label class="field-label">Blog name<input id="blogNameInput" type="text" maxlength="60" placeholder="e.g. Bhojana Log" /><span class="field-help">This name appears in your journal and in exported reviews.</span></label><label class="field-label">Appearance<select id="themeSelect"><option value="light">Light theme</option><option value="dark">Dark theme</option></select><span class="field-help">Changes the journal and review editor theme on this device.</span></label><section class="settings-backup"><h3>Journal backup</h3><p>Export a JSON backup, download all food notes as HTML in one ZIP, or merge another Bhojana Log backup. Matching reviews are combined; other reviews are added.</p><div class="settings-backup-actions"><button type="button" class="backup-btn" id="exportBtn">Export journal</button><button type="button" class="backup-btn" id="bulkHTMLExportBtn">Export HTMLs as ZIP</button><button type="button" class="backup-btn" id="importBtn">Merge / import</button><button type="button" class="backup-btn" id="importHTMLFolderBtn">Import HTML folder</button></div><p class="field-help">Choose a folder containing exported Bhojana Log HTML notes.</p></section></div><div class="modal-foot"><button type="button" class="cancel-btn" data-settings-close>Cancel</button><button class="primary-btn" type="submit">Save settings</button></div></form></section></div>
   <input id="htmlFolderInput" type="file" accept=".html,.htm,text/html" webkitdirectory directory multiple hidden />
   <div class="image-viewer" id="imageViewer" hidden role="dialog" aria-modal="true" aria-label="Enlarged review photo"><button type="button" class="viewer-close" id="viewerClose" aria-label="Close enlarged photo">×</button><img id="viewerImage" alt="Enlarged review photo"></div>
   <div class="toast" id="toast" role="status"></div>

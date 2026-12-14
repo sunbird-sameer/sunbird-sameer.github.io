@@ -1,6 +1,6 @@
 {
-  "name": "FoodieLog \u2014 Personal Food Journal",
-  "short_name": "FoodieLog",
+  "name": "Bhojana Log \u2014 Personal Food Journal",
+  "short_name": "Bhojana Log",
   "description": "A private food journal saved on your device.",
   "start_url": "./",
   "scope": "./",
